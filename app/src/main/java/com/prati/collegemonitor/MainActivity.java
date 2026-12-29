@@ -1,5 +1,7 @@
 package com.prati.collegemonitor;
 
+import android.content.Context;
+
 import android.Manifest;
 import android.app.Activity;
 import android.app.NotificationChannel;
@@ -97,7 +99,7 @@ public class MainActivity extends Activity {
                     .setPeriodic(30 * 60 * 1000L)
                     .setPersisted(true)
                     .build();
-            int result = ((JobScheduler) getSystemService(JOB_SCHEDULER)).schedule(job);
+            int result = ((JobScheduler) getSystemService(Context.JOB_SCHEDULER_SERVICE)).schedule(job);
             status.setText(result == JobScheduler.RESULT_SUCCESS
                     ? "Monitoring enabled. Android will check approximately every 30 minutes."
                     : "Android could not schedule monitoring. Check battery restrictions.");
@@ -108,7 +110,7 @@ public class MainActivity extends Activity {
     }
 
     private void stopMonitoring() {
-        ((JobScheduler) getSystemService(JOB_SCHEDULER)).cancel(JOB_ID);
+        ((JobScheduler) getSystemService(Context.JOB_SCHEDULER_SERVICE)).cancel(JOB_ID);
         SecureStore.remove(this, "session_cookie");
         status.setText("Monitoring stopped.");
         Toast.makeText(this, "Monitoring stopped", Toast.LENGTH_SHORT).show();
